@@ -1,0 +1,12 @@
+services:
+  - type: static_site
+    name: todo-app-frontend
+    buildCommand: npm run build
+    staticPublicPath: dist
+    buildFilter:
+      paths:
+        - frontend/**
+        - frontend/package.json
+    envVars:
+      - key: VITE_API_URL
+        scope: build
